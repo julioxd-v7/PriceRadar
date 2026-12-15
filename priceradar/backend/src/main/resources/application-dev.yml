@@ -1,0 +1,10 @@
+# Perfil de desenvolvimento: logs legíveis, SQL opcional e segredo JWT local.
+priceradar:
+  security:
+    # Usado SOMENTE em dev quando JWT_SECRET não estiver definido. Nunca use em produção.
+    jwt-secret: ${JWT_SECRET:ZGV2LW9ubHktc2VjcmV0LXByaWNlcmFkYXItY2hhbmdlLW1lLTEyMzQ1Njc4OTA=}
+
+logging:
+  level:
+    com.priceradar: DEBUG
+    org.hibernate.SQL: ${LOG_SQL:INFO}

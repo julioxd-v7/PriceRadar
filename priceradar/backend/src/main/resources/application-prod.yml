@@ -1,0 +1,15 @@
+# Perfil de produção: todas as credenciais vêm de variáveis de ambiente.
+logging:
+  level:
+    root: INFO
+    com.priceradar: INFO
+  structured:
+    format:
+      console: ecs
+
+springdoc:
+  swagger-ui:
+    enabled: ${SWAGGER_ENABLED:true}
+
+server:
+  forward-headers-strategy: framework

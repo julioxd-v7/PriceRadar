@@ -29,6 +29,9 @@ server:
 
 priceradar:
   timezone: America/Recife
+  admin:
+    email: ${ADMIN_EMAIL:}
+    password: ${ADMIN_PASSWORD:}
   security:
     jwt-secret: ${JWT_SECRET:}
     jwt-expiration-minutes: ${JWT_EXPIRATION_MINUTES:720}

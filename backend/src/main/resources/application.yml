@@ -22,6 +22,11 @@ spring:
       pageable:
         max-page-size: 100
         default-page-size: 20
+  task:
+    scheduling:
+      thread-name-prefix: priceradar-scheduler-
+      pool:
+        size: 2
   jackson:
     time-zone: America/Recife
     serialization:

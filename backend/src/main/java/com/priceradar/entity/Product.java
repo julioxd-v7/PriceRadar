@@ -49,6 +49,9 @@ public class Product {
     @Column(nullable = false, length = 20)
     private Availability availability = Availability.UNKNOWN;
 
+    @Column(name = "target_alert_armed", nullable = false)
+    private boolean targetAlertArmed = true;
+
     @Column(name = "consecutive_failures", nullable = false)
     private int consecutiveFailures = 0;
 
@@ -104,6 +107,8 @@ public class Product {
     public void setMonitoringStatus(MonitoringStatus monitoringStatus) { this.monitoringStatus = monitoringStatus; }
     public Availability getAvailability() { return availability; }
     public void setAvailability(Availability availability) { this.availability = availability; }
+    public boolean isTargetAlertArmed() { return targetAlertArmed; }
+    public void setTargetAlertArmed(boolean targetAlertArmed) { this.targetAlertArmed = targetAlertArmed; }
     public int getConsecutiveFailures() { return consecutiveFailures; }
     public void setConsecutiveFailures(int consecutiveFailures) { this.consecutiveFailures = consecutiveFailures; }
     public String getLastError() { return lastError; }

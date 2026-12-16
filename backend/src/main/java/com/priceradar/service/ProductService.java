@@ -168,7 +168,13 @@ public class ProductService {
     public ProductDetailResponse update(Long userId, Long productId, UpdateProductRequest request) {
         Product product = owned(userId, productId);
         product.setName(Sanitizer.plainText(request.name(), 500));
+        boolean targetChanged = request.targetPrice() == null
+                ? product.getTargetPrice() != null
+                : product.getTargetPrice() == null || request.targetPrice().compareTo(product.getTargetPrice()) != 0;
         product.setTargetPrice(request.targetPrice());
+        if (targetChanged) {
+            product.setTargetAlertArmed(true); // novo alvo: volta a poder notificar
+        }
         productRepository.flush();
         return detail(userId, productId);
     }

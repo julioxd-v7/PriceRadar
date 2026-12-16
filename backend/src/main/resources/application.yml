@@ -17,6 +17,11 @@ spring:
   flyway:
     enabled: true
     locations: classpath:db/migration
+  data:
+    web:
+      pageable:
+        max-page-size: 100
+        default-page-size: 20
   jackson:
     time-zone: America/Recife
     serialization:
@@ -49,6 +54,8 @@ priceradar:
     max-body-size-bytes: 5242880
     respect-robots-txt: true
     allow-private-networks: false
+    # API oficial do Mercado Livre (opcional). Quando definido, tem prioridade sobre o HTML.
+    mercado-livre-access-token: ${MERCADOLIVRE_ACCESS_TOKEN:}
   mail:
     sendgrid-api-key: ${SENDGRID_API_KEY:}
     from-email: ${MAIL_FROM_EMAIL:alertas@priceradar.local}

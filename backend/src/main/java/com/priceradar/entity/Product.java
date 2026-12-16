@@ -35,6 +35,9 @@ public class Product {
     @Column(name = "current_price", precision = 14, scale = 2)
     private BigDecimal currentPrice;
 
+    @Column(name = "previous_price", precision = 14, scale = 2)
+    private BigDecimal previousPrice;
+
     @Column(name = "target_price", precision = 14, scale = 2)
     private BigDecimal targetPrice;
 
@@ -93,6 +96,8 @@ public class Product {
     public void setCurrency(String currency) { this.currency = currency; }
     public BigDecimal getCurrentPrice() { return currentPrice; }
     public void setCurrentPrice(BigDecimal currentPrice) { this.currentPrice = currentPrice; }
+    public BigDecimal getPreviousPrice() { return previousPrice; }
+    public void setPreviousPrice(BigDecimal previousPrice) { this.previousPrice = previousPrice; }
     public BigDecimal getTargetPrice() { return targetPrice; }
     public void setTargetPrice(BigDecimal targetPrice) { this.targetPrice = targetPrice; }
     public MonitoringStatus getMonitoringStatus() { return monitoringStatus; }
